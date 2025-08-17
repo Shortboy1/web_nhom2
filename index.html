@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Học Lập Trình Kéo Thả Cho Trẻ</title>
+    <link rel="stylesheet" href="main.css">
+    <script src="https://unpkg.com/blockly/blockly.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎯 Học Lập Trình Kéo Thả Cho Trẻ</h1>
+            <p>Khám phá thế giới lập trình qua giao diện kéo thả thân thiện</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('loginSection')">🔐 Đăng nhập</button>
+            <button class="tab-btn" onclick="showTab('registerSection')">📝 Đăng ký</button>
+        </div>
+
+        <!-- Login Section -->
+        <div id="loginSection" class="form-section">
+            <h2>🔐 Đăng nhập</h2>
+            <div class="form-group">
+                <label for="loginUsername">👤 Tên đăng nhập:</label>
+                <input type="text" id="loginUsername" placeholder="Nhập tên đăng nhập">
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">🔒 Mật khẩu:</label>
+                <input type="password" id="loginPassword" placeholder="Nhập mật khẩu">
+            </div>
+            <div class="form-group">
+                <label for="loginRole">👥 Vai trò:</label>
+                <select id="loginRole">
+                    <option value="student">👦 Học sinh</option>
+                    <option value="teacher">👨‍🏫 Giáo viên</option>
+                </select>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="showLoginPassword" onchange="togglePassword('loginPassword')">
+                <label for="showLoginPassword">👁️ Hiện mật khẩu</label>
+            </div>
+            <button class="btn btn-primary" onclick="login()">🚀 Đăng nhập</button>
+        </div>
+
+        <!-- Register Section -->
+        <div id="registerSection" class="form-section hidden">
+            <h2>📝 Đăng ký</h2>
+            <div class="form-group">
+                <label for="regUsername">👤 Tên đăng nhập:</label>
+                <input type="text" id="regUsername" placeholder="Nhập tên đăng nhập">
+            </div>
+            <div class="form-group">
+                <label for="regPassword">🔒 Mật khẩu:</label>
+                <input type="password" id="regPassword" placeholder="Nhập mật khẩu">
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="showRegPassword" onchange="togglePassword('regPassword')">
+                <label for="showRegPassword">👁️ Hiện mật khẩu</label>
+            </div>
+            <div class="form-group">
+                <label for="regRole">👥 Vai trò:</label>
+                <select id="regRole" onchange="toggleClassField()">
+                    <option value="student">👦 Học sinh</option>
+                    <option value="teacher">👨‍🏫 Giáo viên</option>
+                </select>
+            </div>
+            <div class="form-group" id="classField">
+                <label for="regClass">🏫 Lớp học:</label>
+                <select id="regClass">
+                    <option value="1">Lớp 1</option>
+                    <option value="2">Lớp 2</option>
+                    <option value="3">Lớp 3</option>
+                    <option value="4">Lớp 4</option>
+                    <option value="5">Lớp 5</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="regAvatar">🖼️ Link avatar (tùy chọn):</label>
+                <input type="text" id="regAvatar" placeholder="Nhập link ảnh đại diện">
+            </div>
+            <button class="btn btn-success" onclick="register()">✅ Đăng ký</button>
+        </div>
+
+        <!-- Main UI (After Login) -->
+        <div id="mainSection" class="hidden">
+            <div class="main-ui">
+                <!-- User Panel -->
+                <div class="user-panel">
+                    <h3>👤 Thông tin cá nhân</h3>
+                    <div id="userInfo" class="user-info">
+                        <!-- User info will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="main-content">
+                    <!-- Tabs for different sections -->
+                    <div class="nav-tabs" id="mainTabs">
+                        <!-- Tabs will be loaded based on user role -->
+                    </div>
+
+                    <!-- Programming Tab -->
+                    <div id="programming" class="tab-content active">
+                        <div class="blockly-container">
+                            <h3>🧩 Khu vực lập trình</h3>
+                            <div id="blocklyDiv"></div>
+                        </div>
+                        
+                        <div class="code-section">
+                            <h4>📝 Mã JavaScript:</h4>
+                            <div id="codeOutput"></div>
+                        </div>
+                        
+                        <div class="code-section">
+                            <h4>🎯 Kết quả chạy:</h4>
+                            <div id="runOutput"></div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 20px;">
+                            <button class="btn btn-primary" onclick="showCode()">👁️ Xem mã</button>
+                            <button class="btn btn-success" onclick="runCode()">▶️ Chạy code</button>
+                            <button class="btn btn-danger" onclick="clearRunOutput()">🗑️ Xóa kết quả</button>
+                        </div>
+                    </div>
+
+                    <!-- Lessons Tab -->
+                    <div id="lessons" class="tab-content">
+                        <div class="lesson-section">
+                            <div id="lessonSection">
+                                <!-- Lessons will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Tab -->
+                    <div id="quiz" class="tab-content">
+                        <div class="quiz-section">
+                            <div id="quizSection">
+                                <!-- Quiz will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projects Tab -->
+                    <div id="projects" class="tab-content">
+                        <h3>💾 Dự án của bạn</h3>
+                        <div id="projectsSection">
+                            <p>Chức năng quản lý dự án sẽ được phát triển trong phiên bản tiếp theo!</p>
+                        </div>
+                    </div>
+
+                    <!-- Teacher Dashboard Tab -->
+                    <div id="teacherDashboard" class="tab-content">
+                        <div class="dashboard-section">
+                            <h3>📊 Bảng điều khiển giáo viên</h3>
+                            <div id="dashboardContent">
+                                <!-- Dashboard content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Students Management Tab -->
+                    <div id="studentsManagement" class="tab-content">
+                        <div class="students-section">
+                            <h3>👥 Quản lý học sinh</h3>
+                            <div id="studentsContent">
+                                <!-- Students content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Questions Management Tab -->
+                    <div id="questionsManagement" class="tab-content">
+                        <div class="questions-section">
+                            <h3>❓ Quản lý câu hỏi</h3>
+                            <div id="questionsContent">
+                                <!-- Questions content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Analysis Tab -->
+                    <div id="resultsAnalysis" class="tab-content">
+                        <div class="results-section">
+                            <h3>📈 Phân tích kết quả</h3>
+                            <div id="resultsContent">
+                                <!-- Results content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blockly Toolbox -->
+    <xml id="toolbox" style="display: none">
+        <category name="🔤 Văn bản" colour="%{BKY_TEXTS_HUE}">
+            <block type="text"></block>
+            <block type="text_print"></block>
+        </category>
+        <category name="🔢 Số học" colour="%{BKY_MATH_HUE}">
+            <block type="math_number"></block>
+            <block type="math_arithmetic"></block>
+        </category>
+        <category name="🔄 Điều khiển" colour="%{BKY_LOOPS_HUE}">
+            <block type="controls_if"></block>
+            <block type="controls_repeat_ext"></block>
+        </category>
+        <category name="📝 Biến" colour="%{BKY_VARIABLES_HUE}">
+            <block type="variables_get"></block>
+            <block type="variables_set"></block>
+        </category>
+    </xml>
+
+    <script src="main.js"></script>
+</body>
+</html>
